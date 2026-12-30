@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semak Kefahaman Dengan Tutorial - Kuiz Diploma</title>
+    <!-- Tailwind CSS untuk susun atur responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter untuk kebolehbacaan maksimum -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Gaya asas & tema Reka Bentuk B (Mod Gelap Navy) */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #0F172A;
+            color: #F8FAFC;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Animasi peralihan halus antara skrin dan kotak penerangan */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeSlideUp 0.35s ease-out forwards;
+        }
+
+        /* Kesan cahaya latar lembut (glow) */
+        .bg-glow-orange {
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.16) 0%, rgba(15, 23, 42, 0) 70%);
+        }
+
+        /* Bulatan kemajuan SVG untuk skrin markah akhir */
+        .score-circle-bg {
+            stroke: #334155;
+        }
+        .score-circle-progress {
+            stroke: #F97316;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1s ease-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-x-hidden">
+
+    <!-- Cahaya latar lembut di bahagian atas -->
+    <div class="fixed -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-glow-orange pointer-events-none z-0"></div>
+
+    <!-- Bekas Utama Berpusat (Mobile-First) -->
+    <main class="w-full max-w-md relative z-10 my-auto">
+
+        <!-- ======================================================= -->
+        <!-- 1. SKRIN UTAMA (MULA)                                   -->
+        <!-- ======================================================= -->
+        <section id="screen-start" class="animate-fade-in bg-[#1E293B] border border-[#334155] rounded-[28px] p-6 sm:p-8 shadow-2xl text-center">
+            <!-- Lencana Atas -->
+            <span class="inline-flex items-center gap-2 bg-[#0F172A] border border-[#FBBF24]/40 text-[#FBBF24] text-xs font-bold px-4 py-1.5 rounded-full shadow-md mb-6">
+                <span class="w-2 h-2 rounded-full bg-[#FBBF24] animate-pulse"></span>
+                10 Soalan • Peringkat Diploma
+            </span>
+
+            <!-- Ikon Hero Moden -->
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-[#0F172A] border border-[#334155] flex items-center justify-center shadow-lg mb-5">
+                <svg class="w-8 h-8 text-[#F97316]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="#F97316" fill-opacity="0.25"/>
+                </svg>
+            </div>
+
+            <!-- Tajuk Utama (Teks Tepat Seperti Diminta) -->
+            <h1 class="text-2xl sm:text-[26px] leading-tight font-extrabold text-[#F8FAFC] tracking-tight mb-3">
+                SEMAK KEFAHAMAN DENGAN TUTORIAL
+            </h1>
+
+            <p class="text-sm text-[#CBD5E1] leading-relaxed mb-7">
+                Uji asas kefahaman anda sebelum sesi tutorial bermula melalui kuiz interaktif yang pantas, fokus dan mudah difahami.
+            </p>
+
+            <!-- Senarai Kad Ciri Gaya Pil Gelap -->
+            <div class="space-y-3 mb-8 text-left">
+                <div class="bg-[#0F172A]/70 border border-[#334155] rounded-2xl px-4 py-3.5 flex items-center gap-3.5">
+                    <div class="w-9 h-9 rounded-full bg-[#F97316]/15 text-[#F97316] flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <rect x="4" y="4" width="16" height="16" rx="3"/>
+                            <path d="M9 12h6"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-[#F8FAFC]">10 Soalan</p>
+                        <p class="text-xs text-[#CBD5E1]">Satu soalan pada satu masa</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#0F172A]/70 border border-[#334155] rounded-2xl px-4 py-3.5 flex items-center gap-3.5">
+                    <div class="w-9 h-9 rounded-full bg-[#FBBF24]/15 text-[#FBBF24] flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-[#F8FAFC]">Penerangan Serta-merta</p>
+                        <p class="text-xs text-[#CBD5E1]">Penerangan jelas selepas setiap jawapan</p>
+                    </div>
+                </div>
+
+                <div class="bg-[#0F172A]/70 border border-[#334155] rounded-2xl px-4 py-3.5 flex items-center gap-3.5">
+                    <div class="w-9 h-9 rounded-full bg-[#10B981]/15 text-[#10B981] flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-[#F8FAFC]">Markah Akhir</p>
+                        <p class="text-xs text-[#CBD5E1]">Semak tahap kesediaan dan prestasi anda</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Butang Utama -->
+            <button id="btn-start" type="button" class="w-full bg-[#F97316] hover:bg-[#EA580C] active:scale-[0.98] text-white font-bold text-base py-4 rounded-full shadow-lg shadow-[#F97316]/30 transition duration-200 cursor-pointer">
+                Mula semakan
+            </button>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 2. SKRIN KUIZ (SATU SOALAN PADA SATU MASA)              -->
+        <!-- ======================================================= -->
+        <section id="screen-quiz" class="hidden animate-fade-in">
+            <!-- Bar Maklumat Atas (Nombor Soalan & Skor Semasa) -->
+            <div class="flex items-center justify-between mb-3 px-1">
+                <span id="question-counter" class="text-sm font-bold text-[#F8FAFC]">
+                    Soalan 1 / 10
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-[#1E293B] border border-[#334155] text-[#FBBF24] text-xs font-bold px-3 py-1.5 rounded-full">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    Skor: <span id="current-score">0</span>
+                </span>
+            </div>
+
+            <!-- Bar Kemajuan (Progress Bar) -->
+            <div class="w-full h-2.5 bg-[#1E293B] border border-[#334155] rounded-full overflow-hidden mb-5">
+                <div id="progress-bar" class="h-full bg-[#F97316] rounded-full transition-all duration-300 ease-out" style="width: 10%;"></div>
+            </div>
+
+            <!-- Kad Soalan -->
+            <div class="bg-[#1E293B] border border-[#334155] rounded-[28px] p-5 sm:p-7 shadow-2xl">
+                <!-- Label Topik -->
+                <span id="question-topic" class="inline-block bg-[#0F172A] text-[#FBBF24] text-[11px] font-bold px-3 py-1 rounded-full border border-[#334155] mb-4">
+                    Topik
+                </span>
+
+                <!-- Teks Soalan -->
+                <h2 id="question-text" class="text-lg sm:text-xl font-bold text-[#F8FAFC] leading-snug mb-6">
+                    Memuatkan soalan...
+                </h2>
+
+                <!-- Senarai 4 Pilihan Jawapan (A, B, C, D) -->
+                <div id="options-container" class="space-y-3">
+                    <!-- Dijana oleh JavaScript -->
+                </div>
+
+                <!-- Kotak Penerangan (Disembunyikan sehingga jawapan dipilih) -->
+                <div id="explanation-box" class="hidden mt-5 rounded-2xl p-4 border animate-fade-in">
+                    <div class="flex items-start gap-3">
+                        <div id="explanation-icon" class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-sm font-bold">
+                            <!-- Ikon Betul/Salah -->
+                        </div>
+                        <div>
+                            <p id="explanation-title" class="text-sm font-extrabold mb-1"></p>
+                            <p id="explanation-text" class="text-sm text-[#CBD5E1] leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Butang Seterusnya / Lihat Markah Akhir -->
+                <div id="next-btn-wrapper" class="hidden mt-6">
+                    <button id="btn-next" type="button" class="w-full bg-[#F97316] hover:bg-[#EA580C] active:scale-[0.98] text-white font-bold text-base py-4 rounded-full shadow-lg shadow-[#F97316]/25 transition duration-200 cursor-pointer flex items-center justify-center gap-2">
+                        <span id="btn-next-label">Soalan Seterusnya</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- 3. SKRIN MARKAH AKHIR                                   -->
+        <!-- ======================================================= -->
+        <section id="screen-result" class="hidden animate-fade-in bg-[#1E293B] border border-[#334155] rounded-[28px] p-6 sm:p-8 shadow-2xl text-center">
+            <!-- Lencana Status -->
+            <span class="inline-flex items-center gap-1.5 bg-[#0F172A] border border-[#FBBF24]/40 text-[#FBBF24] text-xs font-bold px-4 py-1.5 rounded-full mb-5">
+                Keputusan Semakan Kendiri
+            </span>
+
+            <!-- Bulatan Markah & Peratusan -->
+            <div class="relative w-40 h-40 mx-auto mb-5 flex items-center justify-center">
+                <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                    <circle class="score-circle-bg" cx="60" cy="60" r="52" stroke-width="10" fill="none"/>
+                    <circle id="score-ring" class="score-circle-progress" cx="60" cy="60" r="52" stroke-width="10" fill="none"
+                        stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span id="final-score-text" class="text-3xl font-extrabold text-[#F8FAFC]">0 / 10</span>
+                    <span id="final-percent-text" class="text-sm font-bold text-[#F97316]">0%</span>
+                </div>
+            </div>
+
+            <!-- Mesej Maklum Balas Prestasi -->
+            <h2 id="result-title" class="text-2xl font-extrabold text-[#F8FAFC] mb-2">
+                Tahniah!
+            </h2>
+            <p id="result-message" class="text-sm text-[#CBD5E1] leading-relaxed mb-6">
+                Maklum balas prestasi anda akan dipaparkan di sini.
+            </p>
+
+            <!-- Ringkasan Jawapan Betul dan Salah -->
+            <div class="grid grid-cols-2 gap-3 mb-7">
+                <div class="bg-[#0F172A] border border-[#10B981]/40 rounded-2xl p-4">
+                    <p class="text-2xl font-extrabold text-[#10B981]" id="summary-correct">0</p>
+                    <p class="text-xs font-semibold text-[#CBD5E1] mt-1">Jawapan Betul</p>
+                </div>
+                <div class="bg-[#0F172A] border border-[#EF4444]/40 rounded-2xl p-4">
+                    <p class="text-2xl font-extrabold text-[#EF4444]" id="summary-wrong">0</p>
+                    <p class="text-xs font-semibold text-[#CBD5E1] mt-1">Jawapan Salah</p>
+                </div>
+            </div>
+
+            <!-- Butang Tindakan -->
+            <div class="space-y-3">
+                <button id="btn-restart" type="button" class="w-full bg-[#F97316] hover:bg-[#EA580C] active:scale-[0.98] text-white font-bold text-base py-4 rounded-full shadow-lg shadow-[#F97316]/30 transition duration-200 cursor-pointer">
+                    Ulang Semula Kuiz
+                </button>
+                <button id="btn-home" type="button" class="w-full bg-[#0F172A] hover:bg-slate-800 active:scale-[0.98] text-[#F8FAFC] border border-[#334155] font-semibold text-sm py-3.5 rounded-full transition duration-200 cursor-pointer">
+                    Kembali ke Utama
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================================================= -->
+    <!-- LOGIK JAVASCRIPT KUIZ                                   -->
+    <!-- ======================================================= -->
+    <script>
+        // Bank 10 Soalan Peringkat Diploma (Matematik Asas, Logik & Penyelesaian Masalah)
+        const quizData = [
+            {
+                topic: "Algebra Asas",
+                question: "Jika 3x - 7 = 14, apakah nilai x?",
+                options: ["5", "6", "7", "8"],
+                answer: 2,
+                explanation: "Tambah 7 pada kedua-dua belah persamaan untuk mendapat 3x = 21. Kemudian bahagikan dengan 3, maka x = 7."
+            },
+            {
+                topic: "Peratusan & Diskaun",
+                question: "Sebuah buku rujukan berharga RM80 diberi diskaun sebanyak 15%. Berapakah harga baharu buku tersebut?",
+                options: ["RM65", "RM68", "RM70", "RM72"],
+                answer: 1,
+                explanation: "Diskaun = 15% × RM80 = RM12. Harga baharu ialah RM80 - RM12 = RM68."
+            },
+            {
+                topic: "Fungsi Linear",
+                question: "Diberi fungsi f(x) = 2x + 5. Apakah nilai f(4)?",
+                options: ["9", "11", "13", "15"],
+                answer: 2,
+                explanation: "Gantikan x dengan 4 dalam fungsi: f(4) = 2(4) + 5 = 8 + 5 = 13."
+            },
+            {
+                topic: "Kebarangkalian Asas",
+                question: "Sebiji dadu adil enam muka dilambung sekali. Apakah kebarangkalian mendapat nombor genap?",
+                options: ["1/6", "1/3", "1/2", "2/3"],
+                answer: 2,
+                explanation: "Nombor genap pada dadu ialah {2, 4, 6}, iaitu 3 daripada 6 kemungkinan. Jadi 3/6 dipermudahkan menjadi 1/2."
+            },
+            {
+                topic: "Indeks & Kuasa",
+                question: "Permudahkan ungkapan indeks: 2³ × 2⁴",
+                options: ["2⁷", "2¹²", "4⁷", "4¹²"],
+                answer: 0,
+                explanation: "Mengikut hukum indeks, apabila asas sama didarab, tambahkan kuasanya: 2^(3+4) = 2⁷."
+            },
+            {
+                topic: "Statistik Asas (Min)",
+                question: "Cari nilai min (purata) bagi set data markah berikut: 12, 15, 18, 20, 25.",
+                options: ["16", "17", "18", "19"],
+                answer: 2,
+                explanation: "Jumlah semua data ialah 12 + 15 + 18 + 20 + 25 = 90. Bahagikan dengan bilangan data (5): 90 ÷ 5 = 18."
+            },
+            {
+                topic: "Logik & Corak Nombor",
+                question: "Apakah nombor seterusnya dalam jujukan ini: 2, 6, 12, 20, 30, ...?",
+                options: ["38", "40", "42", "44"],
+                answer: 2,
+                explanation: "Beza antara nombor bertambah sebanyak 2 setiap langkah: +4, +6, +8, +10. Seterusnya ialah +12, jadi 30 + 12 = 42."
+            },
+            {
+                topic: "Nisbah & Kadaran",
+                question: "Nisbah pelajar lelaki kepada perempuan dalam satu kelas tutorial ialah 2 : 3. Jika terdapat 30 orang pelajar, berapakah bilangan pelajar perempuan?",
+                options: ["12 orang", "15 orang", "18 orang", "20 orang"],
+                answer: 2,
+                explanation: "Jumlah bahagian nisbah ialah 2 + 3 = 5. Setiap bahagian bersamaan 30 ÷ 5 = 6 pelajar. Pelajar perempuan = 3 × 6 = 18 orang."
+            },
+            {
+                topic: "Geometri Asas",
+                question: "Sebuah segi tiga bersudut tegak mempunyai tapak 6 cm dan tinggi 8 cm. Berapakah panjang hipotenusnya?",
+                options: ["9 cm", "10 cm", "12 cm", "14 cm"],
+                answer: 1,
+                explanation: "Gunakan Teorem Pythagoras: c² = 6² + 8² = 36 + 64 = 100. Punca kuasa dua bagi 100 ialah 10 cm."
+            },
+            {
+                topic: "Kadar & Masa",
+                question: "Seorang pelajar memandu pada kelajuan purata 80 km/j. Berapakah jarak yang dilalui dalam masa 2.5 jam?",
+                options: ["160 km", "180 km", "200 km", "220 km"],
+                answer: 2,
+                explanation: "Formula jarak ialah Kelajuan × Masa. Jadi, 80 km/j × 2.5 jam = 200 km."
+            }
+        ];
+
+        // Pemboleh ubah keadaan (state)
+        let currentIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        // Rujukan elemen DOM
+        const screenStart = document.getElementById('screen-start');
+        const screenQuiz = document.getElementById('screen-quiz');
+        const screenResult = document.getElementById('screen-result');
+
+        const btnStart = document.getElementById('btn-start');
+        const btnNext = document.getElementById('btn-next');
+        const btnNextLabel = document.getElementById('btn-next-label');
+        const btnRestart = document.getElementById('btn-restart');
+        const btnHome = document.getElementById('btn-home');
+
+        const questionCounter = document.getElementById('question-counter');
+        const currentScoreEl = document.getElementById('current-score');
+        const progressBar = document.getElementById('progress-bar');
+        const questionTopic = document.getElementById('question-topic');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+
+        const explanationBox = document.getElementById('explanation-box');
+        const explanationIcon = document.getElementById('explanation-icon');
+        const explanationTitle = document.getElementById('explanation-title');
+        const explanationText = document.getElementById('explanation-text');
+        const nextBtnWrapper = document.getElementById('next-btn-wrapper');
+
+        const scoreRing = document.getElementById('score-ring');
+        const finalScoreText = document.getElementById('final-score-text');
+        const finalPercentText = document.getElementById('final-percent-text');
+        const resultTitle = document.getElementById('result-title');
+        const resultMessage = document.getElementById('result-message');
+        const summaryCorrect = document.getElementById('summary-correct');
+        const summaryWrong = document.getElementById('summary-wrong');
+
+        // Label huruf pilihan
+        const optionLetters = ['A', 'B', 'C', 'D'];
+
+        // Fungsi menukar skrin
+        function showScreen(screenToShow) {
+            screenStart.classList.add('hidden');
+            screenQuiz.classList.add('hidden');
+            screenResult.classList.add('hidden');
+            screenToShow.classList.remove('hidden');
+            // Reset animasi
+            screenToShow.classList.remove('animate-fade-in');
+            void screenToShow.offsetWidth;
+            screenToShow.classList.add('animate-fade-in');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Fungsi memulakan kuiz
+        function startQuiz() {
+            currentIndex = 0;
+            score = 0;
+            currentScoreEl.textContent = '0';
+            showScreen(screenQuiz);
+            loadQuestion();
+        }
+
+        // Fungsi memuatkan soalan semasa
+        function loadQuestion() {
+            answered = false;
+            const currentQ = quizData[currentIndex];
+
+            // Kemas kini maklumat atas & bar kemajuan
+            questionCounter.textContent = `Soalan ${currentIndex + 1} / ${quizData.length}`;
+            const progressPercent = ((currentIndex + 1) / quizData.length) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+
+            // Kemas kini teks topik & soalan
+            questionTopic.textContent = currentQ.topic;
+            questionText.textContent = currentQ.question;
+
+            // Sembunyikan kotak penerangan & butang seterusnya
+            explanationBox.classList.add('hidden');
+            nextBtnWrapper.classList.add('hidden');
+
+            // Tukar label butang pada soalan terakhir
+            if (currentIndex === quizData.length - 1) {
+                btnNextLabel.textContent = 'Lihat Markah Akhir';
+            } else {
+                btnNextLabel.textContent = 'Soalan Seterusnya';
+            }
+
+            // Jana 4 butang pilihan jawapan
+            optionsContainer.innerHTML = '';
+            currentQ.options.forEach((optText, idx) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.dataset.index = idx;
+                button.className = 'option-btn w-full bg-[#0F172A] hover:bg-slate-800 border border-[#334155] text-[#F8FAFC] rounded-2xl p-4 flex items-center gap-3.5 text-left transition duration-200 cursor-pointer active:scale-[0.99]';
+                button.innerHTML = `
+                    <span class="option-badge w-8 h-8 rounded-full bg-[#1E293B] border border-[#334155] text-[#CBD5E1] text-sm font-bold flex items-center justify-center shrink-0 transition duration-200">
+                        ${optionLetters[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base font-medium leading-snug">${optText}</span>
+                `;
+                button.addEventListener('click', () => selectAnswer(idx));
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        // Fungsi mengendalikan pilihan jawapan pengguna
+        function selectAnswer(selectedIndex) {
+            if (answered) return;
+            answered = true;
+
+            const currentQ = quizData[currentIndex];
+            const isCorrect = selectedIndex === currentQ.answer;
+            const buttons = optionsContainer.querySelectorAll('.option-btn');
+
+            // Kemas kini gaya semua butang pilihan dan kunci supaya tidak boleh diklik semula
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-slate-800', 'cursor-pointer', 'active:scale-[0.99]');
+                btn.classList.add('cursor-default');
+
+                const badge = btn.querySelector('.option-badge');
+
+                if (idx === currentQ.answer) {
+                    // Serlahkan jawapan betul dengan warna hijau zamrud
+                    btn.classList.remove('bg-[#0F172A]', 'border-[#334155]');
+                    btn.classList.add('bg-[#10B981]/15', 'border-[#10B981]', 'text-[#F8FAFC]');
+                    badge.classList.remove('bg-[#1E293B]', 'border-[#334155]', 'text-[#CBD5E1]');
+                    badge.classList.add('bg-[#10B981]', 'border-[#10B981]', 'text-white');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    // Serlahkan jawapan salah yang dipilih dengan warna merah
+                    btn.classList.remove('bg-[#0F172A]', 'border-[#334155]');
+                    btn.classList.add('bg-[#EF4444]/15', 'border-[#EF4444]', 'text-[#F8FAFC]');
+                    badge.classList.remove('bg-[#1E293B]', 'border-[#334155]', 'text-[#CBD5E1]');
+                    badge.classList.add('bg-[#EF4444]', 'border-[#EF4444]', 'text-white');
+                } else {
+                    // Malapkan pilihan lain
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            // Kemas kini skor jika jawapan betul
+            if (isCorrect) {
+                score++;
+                currentScoreEl.textContent = score;
+                explanationBox.className = 'mt-5 rounded-2xl p-4 border border-[#10B981]/50 bg-[#10B981]/10 animate-fade-in';
+                explanationIcon.className = 'w-6 h-6 rounded-full bg-[#10B981] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold';
+                explanationIcon.textContent = '✓';
+                explanationTitle.className = 'text-sm font-extrabold text-[#10B981] mb-1';
+                explanationTitle.textContent = 'Betul! Syabas!';
+            } else {
+                explanationBox.className = 'mt-5 rounded-2xl p-4 border border-[#EF4444]/50 bg-[#EF4444]/10 animate-fade-in';
+                explanationIcon.className = 'w-6 h-6 rounded-full bg-[#EF4444] text-white flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold';
+                explanationIcon.textContent = '✕';
+                explanationTitle.className = 'text-sm font-extrabold text-[#EF4444] mb-1';
+                explanationTitle.textContent = `Kurang tepat. Jawapan betul: ${optionLetters[currentQ.answer]}`;
+            }
+
+            // Paparkan teks penerangan
+            explanationText.textContent = currentQ.explanation;
+            explanationBox.classList.remove('hidden');
+
+            // Paparkan butang Seterusnya / Lihat Markah Akhir
+            nextBtnWrapper.classList.remove('hidden');
+        }
+
+        // Fungsi ke soalan seterusnya atau skrin markah akhir
+        function goToNext() {
+            if (currentIndex < quizData.length - 1) {
+                currentIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Fungsi memaparkan skrin markah akhir
+        function showResults() {
+            showScreen(screenResult);
+
+            const total = quizData.length;
+            const wrong = total - score;
+            const percentage = Math.round((score / total) * 100);
+
+            finalScoreText.textContent = `${score} / ${total}`;
+            finalPercentText.textContent = `${percentage}%`;
+            summaryCorrect.textContent = score;
+            summaryWrong.textContent = wrong;
+
+            // Tetapkan mesej maklum balas mengikut prestasi
+            if (percentage >= 80) {
+                resultTitle.textContent = 'Cemerlang!';
+                resultMessage.textContent = 'Kefahaman asas anda sangat mantap. Anda sudah bersedia sepenuhnya untuk sesi tutorial!';
+            } else if (percentage >= 50) {
+                resultTitle.textContent = 'Bagus, Usaha Lagi!';
+                resultMessage.textContent = 'Anda telah menguasai sebahagian besar konsep. Ulang kaji semula topik yang masih keliru sebelum tutorial.';
+            } else {
+                resultTitle.textContent = 'Perlu Ulang Kaji';
+                resultMessage.textContent = 'Jangan berputus asa! Cuba ulang semula kuiz ini dan teliti setiap penerangan untuk mengukuhkan asas anda.';
+            }
+
+            // Animasi bulatan kemajuan SVG (lilitan = 2 * pi * 52 = 326.73)
+            const circumference = 326.73;
+            const offset = circumference - (percentage / 100) * circumference;
+            scoreRing.style.strokeDashoffset = circumference;
+            setTimeout(() => {
+                scoreRing.style.strokeDashoffset = offset;
+            }, 100);
+        }
+
+        // Pendengar acara (Event Listeners) untuk semua butang
+        btnStart.addEventListener('click', startQuiz);
+        btnNext.addEventListener('click', goToNext);
+        btnRestart.addEventListener('click', startQuiz);
+        btnHome.addEventListener('click', () => showScreen(screenStart));
+    </script>
+</body>
+</html>
